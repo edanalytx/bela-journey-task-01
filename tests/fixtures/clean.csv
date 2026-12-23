@@ -1,0 +1,9 @@
+price_date,market_code,market_name,vegetable,arrival_qtl,value_inr
+2025-06-02,M01,Azadnagar,Onion,10,20000
+2025-06-09,M01,Azadnagar,Onion,30,90000
+2025-07-01,M01,Azadnagar,Onion,10,30000
+2025-07-01,M02,Chandpur,Onion,10,40000
+2025-06-02,M01,Azadnagar,Tomato,5,10000
+2025-06-03,M02,Chandpur,Tomato,5,10000
+2025-07-02,M01,Azadnagar,Tomato,10,40000
+2025-07-02,M02,Chandpur,Tomato,10,50000
