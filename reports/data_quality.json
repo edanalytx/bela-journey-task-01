@@ -1,6 +1,6 @@
 {
   "rows_read": 5018,
-  "repeats_removed": 0,
+  "repeats_removed": 26,
   "rejected": 44,
-  "kept": 4974
+  "kept": 4948
 }

@@ -7,11 +7,12 @@ import pandas as pd
 RAW = Path('data/raw')
 OUT = Path('data/processed')
 REPORT = Path('reports/data_quality.json')
+KEY = ['price_date', 'market_code', 'vegetable']
 
 
 def clean(prices, markets):
     """Return (clean rows, rejected rows, counts)."""
-    rows = prices.copy()
+    rows = prices.drop_duplicates(KEY, keep='first')
     reason = pd.Series('', index=rows.index)
     modal = rows['modal_price_inr']
     reason[~modal.between(rows['min_price_inr'], rows['max_price_inr'])] = 'bad_price'

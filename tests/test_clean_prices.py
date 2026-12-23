@@ -12,6 +12,12 @@ def run():
     return clean(pd.read_csv(FIX / 'prices.csv'), pd.read_csv(FIX / 'markets.csv'))
 
 
+def test_ac1_a_repeated_row_is_kept_once():
+    kept, _, counts = run()
+    assert len(kept) == 1
+    assert counts['repeats_removed'] == 1
+
+
 def test_ac2_bad_rows_have_a_reason():
     _, rejected, _ = run()
     assert list(rejected['reason']) == ['unknown_market', 'no_arrival', 'no_arrival', 'bad_price']
@@ -27,5 +33,5 @@ def test_ac3_price_per_kg_and_value():
 
 def test_ac4_counts_add_up():
     _, _, c = run()
-    assert c['rows_read'] == 5
+    assert c['rows_read'] == 6
     assert c['rows_read'] == c['repeats_removed'] + c['rejected'] + c['kept']
